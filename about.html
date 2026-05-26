@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Goyal Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:rgba(201,168,76,0.13);
+  --navy:#0D1B2A;--navy-mid:#142233;--navy-deep:#060E18;
+  --white:#FFFFFF;--off-white:#F8F7F2;--grey-bg:#EEEDE8;--grey-text:#6B7280;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--navy);overflow-x:hidden;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,padding 0.4s;background:rgba(6,14,24,0.9);backdrop-filter:blur(16px);}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.45rem;color:#fff;letter-spacing:0.06em;}
+.logo-name span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.55);text-decoration:none;padding:7px 14px;transition:color 0.2s;letter-spacing:0.02em;}
+.nav-links a:hover,.nav-links .active a{color:#fff;}
+.nav-links .active a{position:relative;}
+.nav-links .active a::after{content:'';position:absolute;bottom:-2px;left:14px;right:14px;height:1px;background:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--navy);padding:9px 22px;font-weight:700;font-size:0.78rem;letter-spacing:0.04em;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
+.nav-cta:hover{background:var(--gold-light);}
+@media(max-width:900px){.nav-links{display:none;}.nav{padding:14px 24px;}}
+
+/* HERO — ASYMMETRIC SPLIT */
+.hero{min-height:100vh;background:var(--navy-deep);display:grid;grid-template-columns:55% 45%;overflow:hidden;padding-top:0;}
+.hero-left{padding:160px 60px 80px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;}
+.hero-left::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,0.2) 30%,rgba(201,168,76,0.2) 70%,transparent);}
+.hero-bg-text{position:absolute;bottom:-40px;left:-20px;font-family:'Cormorant Garamond',serif;font-size:20vw;font-weight:700;color:rgba(255,255,255,0.02);pointer-events:none;line-height:1;}
+.hero-right{background:var(--navy-mid);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hero-right-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,168,76,0.03) 0px,rgba(201,168,76,0.03) 1px,transparent 1px,transparent 20px);}
+.hero-right-num{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(8rem,15vw,15rem);color:rgba(201,168,76,0.08);line-height:1;}
+.hero-stats-vertical{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:1px;width:200px;}
+.hvstat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:18px 20px;text-align:center;transition:border-color 0.3s;}
+.hvstat:hover{border-color:rgba(201,168,76,0.3);}
+.hvstat-n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.8rem;color:#fff;}
+.hvstat-n span{color:var(--gold);}
+.hvstat-l{font-size:0.68rem;color:rgba(255,255,255,0.35);letter-spacing:0.06em;text-transform:uppercase;margin-top:3px;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+.breadcrumb a{font-size:0.75rem;color:rgba(255,255,255,0.35);text-decoration:none;}
+.breadcrumb a:hover{color:var(--gold);}
+.breadcrumb-sep{color:rgba(255,255,255,0.15);}
+.breadcrumb span{font-size:0.75rem;color:var(--gold);}
+.hero-eyebrow{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,5vw,5.5rem);line-height:1;color:#fff;margin-bottom:24px;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-h1 strong{font-weight:700;display:block;}
+.hero-body{font-size:0.92rem;line-height:1.8;color:rgba(255,255,255,0.5);max-width:440px;margin-bottom:44px;}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.hero-pill{font-size:0.72rem;letter-spacing:0.08em;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1);padding:6px 14px;}
+
+/* DIAGONAL DIVIDER */
+.divider{height:80px;background:var(--navy-deep);clip-path:polygon(0 0,100% 0,100% 40%,0 100%);}
+
+/* MISSION SECTION — FULL WIDTH OBLIQUE */
+.mission{padding:120px 48px;background:var(--off-white);position:relative;overflow:hidden;}
+.mission::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+.mission-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;}
+.mission-left{}
+.mission-label{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.mission-h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,4vw,4rem);line-height:1.05;color:var(--navy);margin-bottom:32px;}
+.mission-h2 em{font-style:italic;color:var(--gold);}
+.mission-h2 strong{font-weight:700;display:block;}
+.mission-body{font-size:0.9rem;line-height:1.88;color:var(--grey-text);}
+.mission-right{}
+.quote-block{border-left:2px solid var(--gold);padding:8px 0 8px 32px;margin-bottom:48px;}
+.quote-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;line-height:1.55;color:var(--navy);margin-bottom:12px;}
+.quote-attr{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-text);}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d8d6d0;}
+.mgrid-item{background:var(--off-white);padding:28px 24px;}
+.mgrid-num{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2.2rem;color:var(--gold);line-height:1;margin-bottom:6px;}
+.mgrid-label{font-size:0.8rem;color:var(--navy);font-weight:600;margin-bottom:4px;}
+.mgrid-desc{font-size:0.73rem;line-height:1.55;color:var(--grey-text);}
+
+/* LEADERSHIP STRIP — HORIZONTAL SCROLL */
+.leadership{padding:120px 0;background:var(--navy);overflow:hidden;position:relative;}
+.leadership::before{content:'PEOPLE';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:16vw;font-weight:700;color:rgba(255,255,255,0.015);pointer-events:none;white-space:nowrap;}
+.leadership-header{padding:0 48px;margin-bottom:64px;}
+.leadership-label{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:14px;}
+.leadership-h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,4vw,3.8rem);color:#fff;line-height:1.05;}
+.leadership-h2 em{font-style:italic;color:var(--gold);}
+.leadership-scroll{display:flex;gap:2px;overflow-x:auto;padding:0 48px 24px;scrollbar-width:none;}
+.leadership-scroll::-webkit-scrollbar{display:none;}
+.leader-item{flex-shrink:0;width:280px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);padding:36px 28px 28px;position:relative;overflow:hidden;transition:border-color 0.3s,background 0.3s;}
+.leader-item:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.04);}
+.leader-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+.leader-item:hover::before{transform:scaleX(1);}
+.leader-avatar{width:72px;height:72px;border-radius:50%;background:var(--gold-dim);border:1px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--gold);margin-bottom:20px;}
+.leader-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.2rem;color:#fff;margin-bottom:4px;}
+.leader-role{font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.leader-bio{font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.4);}
+.leader-num{position:absolute;bottom:20px;right:20px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:rgba(255,255,255,0.1);}
+
+/* VALUES — DIAGONAL TILES */
+.values{padding:120px 48px;background:var(--off-white);}
+.values-inner{max-width:1240px;margin:0 auto;}
+.values-label{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.values-h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,4vw,4rem);line-height:1.05;color:var(--navy);margin-bottom:72px;}
+.values-h2 em{font-style:italic;}
+.values-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#d8d6d0;}
+.val-tile{background:var(--navy-deep);padding:52px 32px;position:relative;overflow:hidden;transition:background 0.4s;cursor:default;}
+.val-tile:hover{background:var(--navy-mid);}
+.val-tile::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+.val-tile:hover::after{transform:scaleX(1);}
+.val-tile-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:rgba(255,255,255,0.18);letter-spacing:0.1em;margin-bottom:28px;}
+.val-tile-icon{width:44px;height:44px;margin-bottom:20px;color:var(--gold);opacity:0.7;transition:opacity 0.3s;}
+.val-tile:hover .val-tile-icon{opacity:1;}
+.val-tile-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:#fff;margin-bottom:12px;line-height:1.2;}
+.val-tile-desc{font-size:0.78rem;line-height:1.65;color:rgba(255,255,255,0.4);}
+.val-tile-bg{position:absolute;top:-20px;right:-20px;font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700;color:rgba(255,255,255,0.025);line-height:1;pointer-events:none;}
+
+/* FOOTER CTA */
+.footer-cta{background:var(--gold);padding:100px 48px;}
+.footer-cta-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:60px;}
+.footer-cta-text .overline{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(13,27,42,0.5);margin-bottom:16px;}
+.footer-cta-text h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(2.2rem,4vw,3.5rem);color:var(--navy);line-height:1.05;}
+.footer-cta-text h2 em{font-style:italic;font-weight:300;}
+.cta-btn-dark{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:14px 32px;font-weight:600;font-size:0.85rem;text-decoration:none;letter-spacing:0.04em;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:background 0.2s;}
+.cta-btn-dark:hover{background:#1a2f47;}
+
+/* FOOTER */
+footer{background:var(--navy-deep);padding:60px 48px 40px;border-top:1px solid rgba(255,255,255,0.04);}
+.footer-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+.footer-brand .logo-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:#fff;}
+.footer-brand .logo-name span{color:var(--gold);}
+.footer-tagline{font-size:0.82rem;line-height:1.75;color:rgba(255,255,255,0.35);margin-top:14px;max-width:240px;}
+.footer-col-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:18px;}
+.footer-col a{display:block;font-size:0.82rem;color:rgba(255,255,255,0.45);text-decoration:none;margin-bottom:10px;transition:color 0.2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{max-width:1240px;margin:0 auto;padding-top:28px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;}
+.footer-bottom p{font-size:0.75rem;color:rgba(255,255,255,0.2);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}.hero-right{display:none;}
+  .mission-inner{grid-template-columns:1fr;gap:60px;}
+  .values-tiles{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
+  .mission,.values,.leadership-header{padding-left:24px;padding-right:24px;}
+}
+@media(max-width:640px){
+  .values-tiles{grid-template-columns:1fr;}
+  .footer-cta-inner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <div style="width:36px;height:36px;margin-right:4px;">
+      <svg viewBox="0 0 40 40" fill="none"><polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="#C9A84C" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-family="serif" font-size="14" font-weight="700" fill="#C9A84C">G</text></svg>
+    </div>
+    <span class="logo-name">Goyal<span>.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="active"><a href="about.html">About</a></li>
+    <li><a href="business.html">Businesses</a></li>
+    <li><a href="sustainabality.html">Sustainability</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Enquire Now ↗</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-bg-text">G</div>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>About Us</span>
+    </div>
+    <p class="hero-eyebrow">Our Story · Heritage · Vision</p>
+    <h1 class="hero-h1">
+      A Legacy<br>
+      <em>Woven into</em>
+      <strong>India's Fabric</strong>
+    </h1>
+    <p class="hero-body">Since 1948, the Goyal Group has grown from a single enterprise into a multi-sector conglomerate, building infrastructure, communities, and opportunities across India.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">Est. 1948</span>
+      <span class="hero-pill">75+ Years</span>
+      <span class="hero-pill">6+ Sectors</span>
+      <span class="hero-pill">Pan India</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-pattern"></div>
+    <div class="hero-right-num">75</div>
+    <div class="hero-stats-vertical">
+      <div class="hvstat">
+        <div class="hvstat-n">₹500<span>Cr+</span></div>
+        <div class="hvstat-l">Annual Turnover</div>
+      </div>
+      <div class="hvstat">
+        <div class="hvstat-n">5000<span>+</span></div>
+        <div class="hvstat-l">Team Members</div>
+      </div>
+      <div class="hvstat">
+        <div class="hvstat-n">6<span>+</span></div>
+        <div class="hvstat-l">Business Sectors</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-inner">
+    <div class="mission-left">
+      <p class="mission-label">Our Purpose</p>
+      <h2 class="mission-h2">
+        Building with<br>
+        <em>Intent,</em>
+        <strong>Growing with Soul</strong>
+      </h2>
+      <p class="mission-body">The Goyal Group was founded on a belief that business is not merely about profit — it is about shaping lives and communities. Our founders instilled values of integrity, hard work, and social responsibility that remain our north star today.<br><br>Across every sector we operate in, our mission is the same: create lasting value for stakeholders, uplift the communities we serve, and build a more equitable, sustainable India.</p>
+    </div>
+    <div class="mission-right">
+      <div class="quote-block">
+        <p class="quote-text">"We don't just build structures — we build relationships, opportunities, and legacies that outlive us all."</p>
+        <p class="quote-attr">Founding Philosophy, Goyal Group</p>
+      </div>
+      <div class="mission-grid">
+        <div class="mgrid-item">
+          <div class="mgrid-num">1948</div>
+          <div class="mgrid-label">Year Founded</div>
+          <div class="mgrid-desc">Seven decades of continuous growth</div>
+        </div>
+        <div class="mgrid-item">
+          <div class="mgrid-num">6+</div>
+          <div class="mgrid-label">Sectors</div>
+          <div class="mgrid-desc">Diverse industries, one purpose</div>
+        </div>
+        <div class="mgrid-item">
+          <div class="mgrid-num">5K+</div>
+          <div class="mgrid-label">Employees</div>
+          <div class="mgrid-desc">A family of dedicated professionals</div>
+        </div>
+        <div class="mgrid-item">
+          <div class="mgrid-num">500Cr</div>
+          <div class="mgrid-label">Turnover</div>
+          <div class="mgrid-desc">And growing year on year</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership">
+  <div class="leadership-header">
+    <p class="leadership-label">The People Behind the Vision</p>
+    <h2 class="leadership-h2">
+      Leadership that<br>
+      <em>Inspires</em>
+    </h2>
+  </div>
+  <div class="leadership-scroll">
+    <div class="leader-item">
+      <div class="leader-avatar">RG</div>
+      <div class="leader-name">Rajendra Goyal</div>
+      <div class="leader-role">Founder & Chairman Emeritus</div>
+      <p class="leader-bio">Visionary entrepreneur who laid the foundation of Goyal Group in 1948 with a belief in honest enterprise and community service.</p>
+      <div class="leader-num">01</div>
+    </div>
+    <div class="leader-item">
+      <div class="leader-avatar">VG</div>
+      <div class="leader-name">Vikram Goyal</div>
+      <div class="leader-role">Managing Director</div>
+      <p class="leader-bio">Third-generation leader driving diversification and sustainable growth across all business verticals since 2005.</p>
+      <div class="leader-num">02</div>
+    </div>
+    <div class="leader-item">
+      <div class="leader-avatar">SG</div>
+      <div class="leader-name">Sonia Goyal</div>
+      <div class="leader-role">Director — Sustainability & CSR</div>
+      <p class="leader-bio">Champion of green initiatives and social responsibility programs, leading the group's ESG commitments.</p>
+      <div class="leader-num">03</div>
+    </div>
+    <div class="leader-item">
+      <div class="leader-avatar">AG</div>
+      <div class="leader-name">Arjun Goyal</div>
+      <div class="leader-role">Director — Real Estate & Construction</div>
+      <p class="leader-bio">Overseeing landmark development projects, bringing architectural excellence and precision to every build.</p>
+      <div class="leader-num">04</div>
+    </div>
+    <div class="leader-item">
+      <div class="leader-avatar">MK</div>
+      <div class="leader-name">Meera Kapoor</div>
+      <div class="leader-role">Chief Financial Officer</div>
+      <p class="leader-bio">Strategic financial architect ensuring disciplined growth and robust fiscal health across the conglomerate.</p>
+      <div class="leader-num">05</div>
+    </div>
+    <div class="leader-item">
+      <div class="leader-avatar">RS</div>
+      <div class="leader-name">Rohan Sharma</div>
+      <div class="leader-role">Head — Automotive Division</div>
+      <p class="leader-bio">Driving exponential growth in the automotive sector with cutting-edge dealership networks across Rajasthan.</p>
+      <div class="leader-num">06</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="values-inner">
+    <p class="values-label">Our Core Values</p>
+    <h2 class="values-h2">What We Stand<br><em>For</em></h2>
+    <div class="values-tiles">
+      <div class="val-tile">
+        <div class="val-tile-bg">I</div>
+        <div class="val-tile-num">01 —</div>
+        <svg class="val-tile-icon" viewBox="0 0 44 44" fill="none"><path d="M22 4 L40 13 V31 L22 40 L4 31 V13 Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 22 L20 28 L30 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div class="val-tile-name">Integrity</div>
+        <div class="val-tile-desc">We operate with complete transparency. Every promise is a commitment — to our partners, customers, and community.</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-bg">E</div>
+        <div class="val-tile-num">02 —</div>
+        <svg class="val-tile-icon" viewBox="0 0 44 44" fill="none"><polygon points="22,4 28,16 42,18 32,28 34,42 22,36 10,42 12,28 2,18 16,16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        <div class="val-tile-name">Excellence</div>
+        <div class="val-tile-desc">Mediocrity has no place in our vocabulary. We pursue the highest standards in every project we undertake.</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-bg">S</div>
+        <div class="val-tile-num">03 —</div>
+        <svg class="val-tile-icon" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M22 8 Q32 15 32 22 Q32 32 22 36 Q12 32 12 22 Q12 15 22 8Z" stroke="currentColor" stroke-width="1"/><circle cx="22" cy="22" r="4" fill="currentColor" opacity="0.4"/></svg>
+        <div class="val-tile-name">Sustainability</div>
+        <div class="val-tile-desc">Every decision weighs its impact on the planet. We build for today without compromising tomorrow.</div>
+      </div>
+      <div class="val-tile">
+        <div class="val-tile-bg">I</div>
+        <div class="val-tile-num">04 —</div>
+        <svg class="val-tile-icon" viewBox="0 0 44 44" fill="none"><path d="M10 34 L20 18 L28 26 L38 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="34" r="3" fill="currentColor" opacity="0.5"/><circle cx="38" cy="10" r="3" fill="currentColor" opacity="0.5"/></svg>
+        <div class="val-tile-name">Innovation</div>
+        <div class="val-tile-desc">We embrace change, invest in new thinking, and continuously reimagine what is possible across all sectors.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div class="footer-cta-inner">
+    <div class="footer-cta-text">
+      <p class="overline">Become Part of Our Story</p>
+      <h2>Explore opportunities<br><em>with Goyal Group</em></h2>
+    </div>
+    <a href="contact.html" class="cta-btn-dark">Get in Touch ↗</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-name">Goyal<span>.</span></div>
+      <p class="footer-tagline">Building Today. Enriching Tomorrow. A diversified conglomerate rooted in values, driven by purpose.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <a href="about.html">About Us</a>
+      <a href="business.html">Businesses</a>
+      <a href="sustainabality.html">Sustainability</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Sectors</div>
+      <a href="business.html">Real Estate</a>
+      <a href="business.html">Construction B2B</a>
+      <a href="business.html">Automotive</a>
+      <a href="business.html">Retail</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="#">+91 — Jaipur HQ</a>
+      <a href="#">info@goyalgroup.com</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Goyal Group. All rights reserved.</p>
+    <p>Built with integrity.</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+},{threshold:0.1});
+document.querySelectorAll('.val-tile,.mgrid-item,.leader-item,.hvstat').forEach(el=>{
+  el.style.opacity='0'; el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

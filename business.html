@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Businesses — Goyal Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:rgba(201,168,76,0.13);
+  --navy:#0D1B2A;--navy-mid:#142233;--navy-deep:#060E18;
+  --white:#FFFFFF;--off-white:#F8F7F2;--grey-bg:#EEEDE8;--grey-text:#6B7280;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy-deep);color:var(--off-white);overflow-x:hidden;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,14,24,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.04);}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.45rem;color:#fff;letter-spacing:0.06em;}
+.logo-name span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.5);text-decoration:none;padding:7px 14px;transition:color 0.2s;}
+.nav-links a:hover,.nav-links .active a{color:#fff;}
+.nav-links .active a{position:relative;}
+.nav-links .active a::after{content:'';position:absolute;bottom:-2px;left:14px;right:14px;height:1px;background:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--navy);padding:9px 22px;font-weight:700;font-size:0.78rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
+.nav-cta:hover{background:var(--gold-light);}
+@media(max-width:900px){.nav-links{display:none;}.nav{padding:14px 24px;}}
+
+/* HERO — STACKED FULL WIDTH */
+.hero{padding:160px 48px 100px;background:var(--navy-deep);position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.06);}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:80px 80px;}
+.hero-inner{max-width:1240px;margin:0 auto;position:relative;z-index:1;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+.breadcrumb a{font-size:0.75rem;color:rgba(255,255,255,0.3);text-decoration:none;}
+.breadcrumb a:hover{color:var(--gold);}
+.breadcrumb-sep,.breadcrumb span{font-size:0.75rem;color:rgba(255,255,255,0.15);}
+.breadcrumb span{color:var(--gold);}
+.hero-eyebrow{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3.5rem,7vw,7rem);line-height:0.95;color:#fff;margin-bottom:32px;max-width:900px;}
+.hero-h1 em{font-style:italic;color:var(--gold);}
+.hero-bottom-row{display:flex;align-items:flex-end;justify-content:space-between;gap:60px;flex-wrap:wrap;}
+.hero-body{font-size:0.92rem;line-height:1.78;color:rgba(255,255,255,0.45);max-width:480px;}
+.hero-stats-h{display:flex;gap:48px;}
+.hs{text-align:right;}
+.hs-n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2rem;color:#fff;line-height:1;}
+.hs-n span{color:var(--gold);}
+.hs-l{font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:4px;letter-spacing:0.06em;}
+
+/* FILTER BAR */
+.filter-bar{position:sticky;top:62px;z-index:200;background:rgba(6,14,24,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.filter-inner{max-width:1240px;margin:0 auto;padding:0 48px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.filter-inner::-webkit-scrollbar{display:none;}
+.fb{background:none;border:none;cursor:pointer;padding:18px 20px;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.4);white-space:nowrap;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s;display:flex;align-items:center;gap:8px;letter-spacing:0.02em;}
+.fb:hover{color:rgba(255,255,255,0.75);}
+.fb.active{color:#fff;border-bottom-color:var(--gold);}
+.fb-dot{width:6px;height:6px;border-radius:50%;}
+
+/* BUSINESS SECTIONS — IMMERSIVE HORIZONTAL PANELS */
+.biz-chapter{padding:0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.biz-chapter-inner{max-width:1240px;margin:0 auto;padding:100px 48px;}
+/* Big number + info layout */
+.biz-layout{display:grid;grid-template-columns:80px 1fr 1fr;gap:0;align-items:start;}
+.biz-num-col{padding-top:8px;}
+.biz-num{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:rgba(255,255,255,0.15);letter-spacing:0.1em;writing-mode:vertical-rl;text-orientation:mixed;}
+.biz-info-col{padding-right:80px;border-right:1px solid rgba(255,255,255,0.06);}
+.biz-tag{display:inline-block;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);padding:4px 12px;margin-bottom:20px;}
+.biz-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,4vw,4rem);color:#fff;line-height:1.05;margin-bottom:6px;}
+.biz-title em{font-style:italic;color:var(--gold);}
+.biz-subtitle{font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:32px;}
+.biz-body{font-size:0.88rem;line-height:1.85;color:rgba(255,255,255,0.45);margin-bottom:40px;}
+.biz-highlights{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06);margin-bottom:40px;}
+.biz-hl{background:var(--navy-deep);padding:20px 18px;}
+.biz-hl-n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem;color:var(--gold);line-height:1;margin-bottom:4px;}
+.biz-hl-l{font-size:0.72rem;color:rgba(255,255,255,0.35);}
+.biz-link{display:inline-flex;align-items:center;gap:10px;font-size:0.82rem;font-weight:600;color:var(--gold);text-decoration:none;letter-spacing:0.04em;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:4px;transition:border-color 0.2s;}
+.biz-link:hover{border-color:var(--gold);}
+.biz-visual-col{padding-left:80px;display:flex;flex-direction:column;gap:2px;}
+.biz-visual-col{padding-left:60px;}
+/* Visual panel — geometric */
+.biz-visual{flex:1;background:var(--navy-mid);position:relative;overflow:hidden;min-height:360px;display:flex;align-items:center;justify-content:center;}
+.biz-visual-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.15;}
+.biz-visual-icon svg{width:280px;height:280px;}
+.biz-visual-label{position:absolute;bottom:24px;left:24px;font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:700;color:rgba(255,255,255,0.05);line-height:1;pointer-events:none;}
+.biz-visual-badge{position:absolute;top:20px;right:20px;background:var(--gold);color:var(--navy);padding:10px 16px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+/* Alternating colors */
+.biz-chapter:nth-child(even){background:rgba(255,255,255,0.01);}
+
+/* FOOTER CTA */
+.footer-cta{background:var(--gold);padding:100px 48px;}
+.footer-cta-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:60px;}
+.footer-cta-text .overline{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(13,27,42,0.5);margin-bottom:16px;}
+.footer-cta-text h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(2.2rem,4vw,3.5rem);color:var(--navy);line-height:1.05;}
+.footer-cta-text h2 em{font-style:italic;font-weight:300;}
+.cta-btn-dark{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:14px 32px;font-weight:600;font-size:0.85rem;text-decoration:none;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:background 0.2s;}
+.cta-btn-dark:hover{background:#1a2f47;}
+
+footer{background:var(--navy-deep);padding:60px 48px 40px;border-top:1px solid rgba(255,255,255,0.04);}
+.footer-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+.footer-brand .logo-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:#fff;}
+.footer-brand .logo-name span{color:var(--gold);}
+.footer-tagline{font-size:0.82rem;line-height:1.75;color:rgba(255,255,255,0.3);margin-top:14px;max-width:240px;}
+.footer-col-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:18px;}
+.footer-col a{display:block;font-size:0.82rem;color:rgba(255,255,255,0.4);text-decoration:none;margin-bottom:10px;transition:color 0.2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{max-width:1240px;margin:0 auto;padding-top:28px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;}
+.footer-bottom p{font-size:0.75rem;color:rgba(255,255,255,0.2);}
+
+@media(max-width:1024px){
+  .biz-layout{grid-template-columns:1fr;}.biz-num-col{display:none;}
+  .biz-info-col{border-right:none;padding-right:0;margin-bottom:48px;}
+  .biz-visual-col{padding-left:0;}
+  .hero,.biz-chapter-inner,.footer-cta,.footer-grid{padding-left:24px;padding-right:24px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
+}
+@media(max-width:640px){
+  .biz-highlights{grid-template-columns:1fr;}
+  .footer-cta-inner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <div style="width:36px;height:36px;margin-right:4px;">
+      <svg viewBox="0 0 40 40" fill="none"><polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="#C9A84C" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-family="serif" font-size="14" font-weight="700" fill="#C9A84C">G</text></svg>
+    </div>
+    <span class="logo-name">Goyal<span>.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li class="active"><a href="business.html">Businesses</a></li>
+    <li><a href="sustainabality.html">Sustainability</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Enquire Now ↗</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Our Businesses</span>
+    </div>
+    <p class="hero-eyebrow">Diverse Sectors · Unified Vision</p>
+    <h1 class="hero-h1">
+      Six Industries.<br>
+      <em>One Group.</em>
+    </h1>
+    <div class="hero-bottom-row">
+      <p class="hero-body">From raising skylines to empowering healthcare, from moving cars to educating minds — Goyal Group operates at the intersection of industry and impact.</p>
+      <div class="hero-stats-h">
+        <div class="hs">
+          <div class="hs-n">6<span>+</span></div>
+          <div class="hs-l">Sectors</div>
+        </div>
+        <div class="hs">
+          <div class="hs-n">75<span>+</span></div>
+          <div class="hs-l">Years</div>
+        </div>
+        <div class="hs">
+          <div class="hs-n">₹500<span>Cr</span></div>
+          <div class="hs-l">Turnover</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="fb active" onclick="filterSector('all',this)">
+      <span class="fb-dot" style="background:#C9A84C;"></span> All Sectors
+    </button>
+    <button class="fb" onclick="filterSector('real-estate',this)">
+      <span class="fb-dot" style="background:#3B82F6;"></span> Real Estate
+    </button>
+    <button class="fb" onclick="filterSector('construction',this)">
+      <span class="fb-dot" style="background:#8B5CF6;"></span> Construction
+    </button>
+    <button class="fb" onclick="filterSector('automotive',this)">
+      <span class="fb-dot" style="background:#EF4444;"></span> Automotive
+    </button>
+    <button class="fb" onclick="filterSector('retail',this)">
+      <span class="fb-dot" style="background:#F59E0B;"></span> Retail
+    </button>
+    <button class="fb" onclick="filterSector('healthcare',this)">
+      <span class="fb-dot" style="background:#10B981;"></span> Healthcare
+    </button>
+    <button class="fb" onclick="filterSector('education',this)">
+      <span class="fb-dot" style="background:#6366F1;"></span> Education
+    </button>
+  </div>
+</div>
+
+<!-- REAL ESTATE -->
+<section class="biz-chapter" data-sector="real-estate" id="real-estate">
+  <div class="biz-chapter-inner">
+    <div class="biz-layout">
+      <div class="biz-num-col">
+        <div class="biz-num">01 / REAL ESTATE</div>
+      </div>
+      <div class="biz-info-col">
+        <div class="biz-tag">Real Estate</div>
+        <h2 class="biz-title">Building <em>Landmarks</em></h2>
+        <p class="biz-subtitle">Residential · Commercial · Township</p>
+        <p class="biz-body">Goyal Realty has delivered some of Rajasthan's most iconic residential and commercial developments. From premium apartments to integrated townships, every project embodies quality, craftsmanship, and a commitment to enhancing community living.</p>
+        <div class="biz-highlights">
+          <div class="biz-hl">
+            <div class="biz-hl-n">50+</div>
+            <div class="biz-hl-l">Projects Delivered</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">10K+</div>
+            <div class="biz-hl-l">Happy Families</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">5M+</div>
+            <div class="biz-hl-l">Sq Ft Developed</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">1975</div>
+            <div class="biz-hl-l">Sector Since</div>
+          </div>
+        </div>
+        <a href="contact.html" class="biz-link">Explore Projects ↗</a>
+      </div>
+      <div class="biz-visual-col">
+        <div class="biz-visual">
+          <div class="biz-visual-icon">
+            <svg viewBox="0 0 280 280" fill="none"><rect x="40" y="140" width="200" height="120" stroke="white" stroke-width="2"/><path d="M30 145 L140 55 L250 145" stroke="white" stroke-width="2"/><rect x="100" y="175" width="80" height="85" stroke="white" stroke-width="1.5"/><rect x="60" y="175" width="30" height="40" stroke="white" stroke-width="1"/><rect x="190" y="175" width="30" height="40" stroke="white" stroke-width="1"/><line x1="40" y1="260" x2="240" y2="260" stroke="white" stroke-width="1"/></svg>
+          </div>
+          <div class="biz-visual-label">RE</div>
+          <div class="biz-visual-badge">Since 1975</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSTRUCTION B2B -->
+<section class="biz-chapter" data-sector="construction" id="construction">
+  <div class="biz-chapter-inner">
+    <div class="biz-layout">
+      <div class="biz-num-col">
+        <div class="biz-num">02 / CONSTRUCTION B2B</div>
+      </div>
+      <div class="biz-info-col">
+        <div class="biz-tag">Construction B2B</div>
+        <h2 class="biz-title">Supplying <em>Excellence</em></h2>
+        <p class="biz-subtitle">Materials · Aggregates · Supply Chain</p>
+        <p class="biz-body">Our Construction B2B arm is the backbone of countless infrastructure projects across India. We supply premium building materials, aggregates, and construction inputs to developers, contractors, and government bodies — ensuring quality at scale.</p>
+        <div class="biz-highlights">
+          <div class="biz-hl">
+            <div class="biz-hl-n">200+</div>
+            <div class="biz-hl-l">B2B Clients</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">8</div>
+            <div class="biz-hl-l">States Covered</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">1M+</div>
+            <div class="biz-hl-l">Tonnes Supplied</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">1948</div>
+            <div class="biz-hl-l">Founding Business</div>
+          </div>
+        </div>
+        <a href="contact.html" class="biz-link">Partner With Us ↗</a>
+      </div>
+      <div class="biz-visual-col">
+        <div class="biz-visual" style="background:#0a1a10;">
+          <div class="biz-visual-icon">
+            <svg viewBox="0 0 280 280" fill="none"><ellipse cx="100" cy="80" rx="60" ry="22" stroke="white" stroke-width="2"/><rect x="40" y="80" width="120" height="140" stroke="white" stroke-width="2"/><ellipse cx="100" cy="220" rx="60" ry="22" stroke="white" stroke-width="1.5"/><line x1="40" y1="120" x2="160" y2="120" stroke="white" stroke-width="1" opacity="0.5"/><line x1="40" y1="160" x2="160" y2="160" stroke="white" stroke-width="1" opacity="0.5"/><ellipse cx="190" cy="110" rx="45" ry="16" stroke="white" stroke-width="1.5" opacity="0.7"/><rect x="145" y="110" width="90" height="100" stroke="white" stroke-width="1.5" opacity="0.7"/></svg>
+          </div>
+          <div class="biz-visual-label">B2B</div>
+          <div class="biz-visual-badge">Core Since 1948</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMOTIVE -->
+<section class="biz-chapter" data-sector="automotive" id="automotive">
+  <div class="biz-chapter-inner">
+    <div class="biz-layout">
+      <div class="biz-num-col">
+        <div class="biz-num">03 / AUTOMOTIVE</div>
+      </div>
+      <div class="biz-info-col">
+        <div class="biz-tag">Automotive</div>
+        <h2 class="biz-title">Driving <em>Forward</em></h2>
+        <p class="biz-subtitle">Dealerships · Service · Fleet</p>
+        <p class="biz-body">Goyal Automotive is a leading multi-brand dealership network across Rajasthan. Representing India's top automobile brands, we provide world-class sales, servicing, and fleet management — making quality mobility accessible to all.</p>
+        <div class="biz-highlights">
+          <div class="biz-hl">
+            <div class="biz-hl-n">8+</div>
+            <div class="biz-hl-l">Showrooms</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">15K+</div>
+            <div class="biz-hl-l">Vehicles Sold</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">3</div>
+            <div class="biz-hl-l">Premium Brands</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">1995</div>
+            <div class="biz-hl-l">Division Founded</div>
+          </div>
+        </div>
+        <a href="contact.html" class="biz-link">Visit Showroom ↗</a>
+      </div>
+      <div class="biz-visual-col">
+        <div class="biz-visual" style="background:#15080a;">
+          <div class="biz-visual-icon">
+            <svg viewBox="0 0 280 280" fill="none"><path d="M50 160 Q70 110 100 105 L180 105 Q210 110 230 160 L230 195 L50 195 Z" stroke="white" stroke-width="2"/><rect x="65" y="115" width="65" height="48" rx="4" stroke="white" stroke-width="1.5"/><rect x="150" y="115" width="65" height="48" rx="4" stroke="white" stroke-width="1.5"/><circle cx="90" cy="200" r="28" stroke="white" stroke-width="2"/><circle cx="90" cy="200" r="14" stroke="white" stroke-width="1.5"/><circle cx="190" cy="200" r="28" stroke="white" stroke-width="2"/><circle cx="190" cy="200" r="14" stroke="white" stroke-width="1.5"/><rect x="30" y="168" width="18" height="22" rx="2" stroke="white" stroke-width="1.5"/><rect x="232" y="168" width="18" height="22" rx="2" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="biz-visual-label">AUTO</div>
+          <div class="biz-visual-badge">Multi-Brand</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETAIL -->
+<section class="biz-chapter" data-sector="retail" id="retail">
+  <div class="biz-chapter-inner">
+    <div class="biz-layout">
+      <div class="biz-num-col">
+        <div class="biz-num">04 / RETAIL</div>
+      </div>
+      <div class="biz-info-col">
+        <div class="biz-tag">Retail</div>
+        <h2 class="biz-title">Connecting<br><em>Quality</em></h2>
+        <p class="biz-subtitle">Consumer Goods · Fashion · Electronics</p>
+        <p class="biz-body">Goyal Retail brings curated product experiences to consumers across multiple categories. Our stores are destinations — thoughtfully designed to make quality accessible, and shopping a pleasure rather than a chore.</p>
+        <div class="biz-highlights">
+          <div class="biz-hl">
+            <div class="biz-hl-n">30+</div>
+            <div class="biz-hl-l">Retail Outlets</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">5</div>
+            <div class="biz-hl-l">Cities</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">1M+</div>
+            <div class="biz-hl-l">Footfall/Year</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">500+</div>
+            <div class="biz-hl-l">Brands Stocked</div>
+          </div>
+        </div>
+        <a href="contact.html" class="biz-link">Find a Store ↗</a>
+      </div>
+      <div class="biz-visual-col">
+        <div class="biz-visual" style="background:#12100a;">
+          <div class="biz-visual-icon">
+            <svg viewBox="0 0 280 280" fill="none"><path d="M60 120 L90 50 L190 50 L220 120 L60 120Z" stroke="white" stroke-width="2"/><rect x="60" y="120" width="160" height="110" stroke="white" stroke-width="2"/><rect x="115" y="160" width="50" height="70" stroke="white" stroke-width="1.5"/><rect x="75" y="140" width="40" height="50" stroke="white" stroke-width="1"/><rect x="165" y="140" width="40" height="50" stroke="white" stroke-width="1"/><line x1="60" y1="230" x2="220" y2="230" stroke="white" stroke-width="1"/></svg>
+          </div>
+          <div class="biz-visual-label">RETAIL</div>
+          <div class="biz-visual-badge">Pan Rajasthan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTHCARE -->
+<section class="biz-chapter" data-sector="healthcare" id="healthcare">
+  <div class="biz-chapter-inner">
+    <div class="biz-layout">
+      <div class="biz-num-col">
+        <div class="biz-num">05 / HEALTHCARE</div>
+      </div>
+      <div class="biz-info-col">
+        <div class="biz-tag">Healthcare</div>
+        <h2 class="biz-title">Caring for <em>Tomorrow</em></h2>
+        <p class="biz-subtitle">Hospitals · Diagnostics · Wellness</p>
+        <p class="biz-body">Health is wealth — and we invest in it deeply. Goyal Healthcare operates modern medical facilities, diagnostic centers, and wellness clinics across Rajasthan, bringing world-class healthcare to communities that need it most.</p>
+        <div class="biz-highlights">
+          <div class="biz-hl">
+            <div class="biz-hl-n">5</div>
+            <div class="biz-hl-l">Medical Facilities</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">200+</div>
+            <div class="biz-hl-l">Beds</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">50K+</div>
+            <div class="biz-hl-l">Patients Served/Year</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">2010</div>
+            <div class="biz-hl-l">Division Founded</div>
+          </div>
+        </div>
+        <a href="contact.html" class="biz-link">Book Appointment ↗</a>
+      </div>
+      <div class="biz-visual-col">
+        <div class="biz-visual" style="background:#081510;">
+          <div class="biz-visual-icon">
+            <svg viewBox="0 0 280 280" fill="none"><path d="M80 240 L80 80 Q80 60 100 60 L180 60 Q200 60 200 80 L200 240Z" stroke="white" stroke-width="2"/><path d="M60 115 L220 115" stroke="white" stroke-width="1.5"/><path d="M115 88 L115 140M88 114 L143 114" stroke="white" stroke-width="3" stroke-linecap="round"/><rect x="105" y="165" width="70" height="75" stroke="white" stroke-width="1.5"/><circle cx="140" cy="50" r="16" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="biz-visual-label">HEALTH</div>
+          <div class="biz-visual-badge">Since 2010</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="biz-chapter" data-sector="education" id="education">
+  <div class="biz-chapter-inner">
+    <div class="biz-layout">
+      <div class="biz-num-col">
+        <div class="biz-num">06 / EDUCATION</div>
+      </div>
+      <div class="biz-info-col">
+        <div class="biz-tag">Education</div>
+        <h2 class="biz-title">Shaping <em>Future Minds</em></h2>
+        <p class="biz-subtitle">Schools · Colleges · Vocational Training</p>
+        <p class="biz-body">Our education investments are our most lasting. Goyal Education operates schools and vocational training centers that combine academic rigor with real-world skills, producing graduates ready for a rapidly changing economy.</p>
+        <div class="biz-highlights">
+          <div class="biz-hl">
+            <div class="biz-hl-n">8</div>
+            <div class="biz-hl-l">Institutions</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">10K+</div>
+            <div class="biz-hl-l">Students</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">95%</div>
+            <div class="biz-hl-l">Placement Rate</div>
+          </div>
+          <div class="biz-hl">
+            <div class="biz-hl-n">2012</div>
+            <div class="biz-hl-l">Division Founded</div>
+          </div>
+        </div>
+        <a href="contact.html" class="biz-link">Learn More ↗</a>
+      </div>
+      <div class="biz-visual-col">
+        <div class="biz-visual" style="background:#0a0f18;">
+          <div class="biz-visual-icon">
+            <svg viewBox="0 0 280 280" fill="none"><path d="M50 155 L140 100 L230 155 L140 210 Z" stroke="white" stroke-width="2"/><path d="M195 178v55" stroke="white" stroke-width="2" stroke-linecap="round"/><ellipse cx="195" cy="233" rx="25" ry="12" stroke="white" stroke-width="1.5"/><line x1="50" y1="155" x2="50" y2="200" stroke="white" stroke-width="2"/><line x1="40" y1="200" x2="60" y2="200" stroke="white" stroke-width="2"/><circle cx="140" cy="75" r="18" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="biz-visual-label">EDU</div>
+          <div class="biz-visual-badge">Since 2012</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div class="footer-cta-inner">
+    <div class="footer-cta-text">
+      <p class="overline">Business Enquiries</p>
+      <h2>Interested in <em>partnering with us?</em></h2>
+    </div>
+    <a href="contact.html" class="cta-btn-dark">Get in Touch ↗</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-name">Goyal<span>.</span></div>
+      <p class="footer-tagline">Building Today. Enriching Tomorrow.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <a href="about.html">About Us</a>
+      <a href="business.html">Businesses</a>
+      <a href="sustainabality.html">Sustainability</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Sectors</div>
+      <a href="#real-estate">Real Estate</a>
+      <a href="#construction">Construction B2B</a>
+      <a href="#automotive">Automotive</a>
+      <a href="#retail">Retail</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <a href="#">+91 — Jaipur HQ</a>
+      <a href="#">info@goyalgroup.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Goyal Group.</p>
+    <p>Built with integrity.</p>
+  </div>
+</footer>
+
+<script>
+function filterSector(sector, btn) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.biz-chapter').forEach(ch => {
+    if (sector === 'all' || ch.dataset.sector === sector) {
+      ch.style.display = 'block';
+    } else {
+      ch.style.display = 'none';
+    }
+  });
+}
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+},{threshold:0.1});
+document.querySelectorAll('.biz-chapter').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.7s ease,transform 0.7s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
